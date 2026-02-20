@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just a Few of My Favorite Things</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Marker Felt', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 8px solid white;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .rainbow-text {
+            background: linear-gradient(90deg, #FF1744, #FF6E40, #FFCA28, #00E676, #00B0FF, #536DFE, #D946EF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 2px;
+            -webkit-text-stroke: 1px black;
+        }
+
+        .subtitle {
+            color: #764ba2;
+            font-size: 18px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(79, 172, 254, 0.1));
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px dashed #667eea;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 3px solid #667eea;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #f093fb;
+            box-shadow: 0 0 15px rgba(240, 147, 251, 0.4);
+            background: white;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #764ba2;
+        }
+
+        .checkbox-item label {
+            margin-bottom: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .this-or-that {
+            background: linear-gradient(135deg, rgba(255, 147, 112, 0.15), rgba(255, 223, 112, 0.15));
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px solid #FF7043;
+        }
+
+        .this-or-that-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF7043;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .this-or-that-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            border: 2px solid #FFCC80;
+        }
+
+        .this-or-that-item label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .this-or-that-item label:last-child {
+            margin-bottom: 0;
+        }
+
+        .or-text {
+            text-align: center;
+            color: #FF7043;
+            font-weight: bold;
+            margin: 8px 0;
+            font-size: 12px;
+        }
+
+        .submission-section {
+            background: linear-gradient(135deg, rgba(52, 199, 89, 0.1), rgba(34, 197, 94, 0.1));
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px dashed #34C759;
+            margin-bottom: 30px;
+        }
+
+        .submission-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #34C759;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #34C759, #30B954);
+            color: white;
+            box-shadow: 0 10px 30px rgba(52, 199, 89, 0.4);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(52, 199, 89, 0.6);
+        }
+
+        .btn-email {
+            background: linear-gradient(135deg, #007AFF, #0051D5);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.4);
+        }
+
+        .btn-email:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 122, 255, 0.6);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #FFB6C6, #FF69B4);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-modal {
+            padding: 10px 25px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .btn-modal-confirm {
+            background: #34C759;
+            color: white;
+        }
+
+        .btn-modal-confirm:hover {
+            background: #30B954;
+        }
+
+        .btn-modal-cancel {
+            background: #FF3B30;
+            color: white;
+        }
+
+        .btn-modal-cancel:hover {
+            background: #E63C3C;
+        }
+
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, rgba(52, 199, 89, 0.2), rgba(34, 197, 94, 0.2));
+            color: #34C759;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .rainbow-text {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        .sparkles {
+            position: relative;
+            display: inline-block;
+        }
+
+        .sparkles::before,
+        .sparkles::after {
+            content: '✨';
+            position: absolute;
+            font-size: 20px;
+            animation: twinkle 2s infinite;
+        }
+
+        .sparkles::before {
+            left: -30px;
+            animation-delay: 0s;
+        }
+
+        .sparkles::after {
+            right: -30px;
+            animation-delay: 1s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="sparkles" style="font-size: 0;">
+                <h1 class="rainbow-text">Just a Few of My Favorite Things</h1>
+            </div>
+            <p class="subtitle">Let's get to know you! 💖</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            ✅ Success! Your responses have been saved!
+        </div>
+
+        <form id="favoriteThingsForm">
+            <!-- Basic Info Section -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">👤</span>
+                    Let's Start with You
+                </div>
+                
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your name here!" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="birthday">Birthday</label>
+                        <input type="text" id="birthday" placeholder="MM/DD (e.g., 03/15)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorites Section -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">⭐</span>
+                    My Favorite Things
+                </div>
+
+                <div class="form-group">
+                    <label for="color">Color</label>
+                    <input type="text" id="color" placeholder="What's your favorite color?">
+                </div>
+
+                <div class="form-group">
+                    <label for="snack">Snack</label>
+                    <input type="text" id="snack" placeholder="Crunchy, sweet, salty...?">
+                </div>
+
+                <div class="form-group">
+                    <label for="candy">Candy</label>
+                    <input type="text" id="candy" placeholder="Your sweet treat">
+                </div>
+
+                <div class="form-group">
+                    <label for="dessert">Dessert</label>
+                    <input type="text" id="dessert" placeholder="The ultimate indulgence">
+                </div>
+
+                <div class="form-group">
+                    <label for="fastFood">Fast Food</label>
+                    <input type="text" id="fastFood" placeholder="Quick & delicious">
+                </div>
+
+                <div class="form-group">
+                    <label for="restaurant">Restaurant</label>
+                    <input type="text" id="restaurant" placeholder="Your favorite spot">
+                </div>
+
+                <div class="form-group">
+                    <label for="drink">Drink</label>
+                    <input type="text" id="drink" placeholder="Hot, cold, bubbly...?">
+                </div>
+
+                <div class="form-group">
+                    <label for="scent">Scent</label>
+                    <input type="text" id="scent" placeholder="What smells amazing?">
+                </div>
+
+                <div class="form-group">
+                    <label for="flower">Flower</label>
+                    <input type="text" id="flower" placeholder="Your favorite bloom">
+                </div>
+
+                <div class="form-group">
+                    <label for="sportsTeam">Sports Team</label>
+                    <input type="text" id="sportsTeam" placeholder="Who do you cheer for?">
+                </div>
+
+                <div class="form-group">
+                    <label for="movie">Movie</label>
+                    <input type="text" id="movie" placeholder="Action, comedy, drama...?">
+                </div>
+
+                <div class="form-group">
+                    <label for="hobby">Hobby</label>
+                    <input type="text" id="hobby" placeholder="What do you love to do?">
+                </div>
+
+                <div class="form-group">
+                    <label for="holiday">Holiday</label>
+                    <input type="text" id="holiday" placeholder="Your favorite celebration">
+                </div>
+
+                <div class="form-group">
+                    <label for="store">Store</label>
+                    <input type="text" id="store" placeholder="Where do you like to shop?">
+                </div>
+            </div>
+
+            <!-- Wishlist Section -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">💭</span>
+                    On My Wishlist
+                </div>
+
+                <div class="form-group">
+                    <label for="wishlist">What would you love to have right now?</label>
+                    <input type="text" id="wishlist" placeholder="A cozy sweater? New headphones? A good book?">
+                </div>
+            </div>
+
+            <!-- This or That Section -->
+            <div class="form-section">
+                <div class="this-or-that">
+                    <div class="this-or-that-title">This or That? 😊</div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="coffeeOrTea" value="Coffee">
+                            ☕ Coffee
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="coffeeOrTea" value="Tea">
+                            🍵 Tea
+                        </label>
+                    </div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="sweetOrSalty" value="Sweet">
+                            🍰 Sweet
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="sweetOrSalty" value="Salty">
+                            🍪 Salty
+                        </label>
+                    </div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="brightOrNeutral" value="Bright">
+                            🌈 Bright
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="brightOrNeutral" value="Neutral">
+                            ⚪ Neutral
+                        </label>
+                    </div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="booksOrMovies" value="Books">
+                            📚 Books
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="booksOrMovies" value="Movies">
+                            🎬 Movies
+                        </label>
+                    </div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="donutsOrBagels" value="Donuts">
+                            🍩 Donuts
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="donutsOrBagels" value="Bagels">
+                            🥯 Bagels
+                        </label>
+                    </div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="musicOrPodcast" value="Music">
+                            🎵 Music
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="musicOrPodcast" value="Podcast">
+                            🎙️ Podcast
+                        </label>
+                    </div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="candlesOrLotion" value="Candles">
+                            🕯️ Candles
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="candlesOrLotion" value="Lotion">
+                            🧴 Lotion/Oils
+                        </label>
+                    </div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="socksOrBlankets" value="Socks">
+                            🧦 Socks
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="socksOrBlankets" value="Blankets">
+                            🛏️ Blankets
+                        </label>
+                    </div>
+
+                    <div class="this-or-that-item">
+                        <label>
+                            <input type="radio" name="calendarOrDecor" value="Calendar">
+                            📅 Calendar
+                        </label>
+                        <div class="or-text">OR</div>
+                        <label>
+                            <input type="radio" name="calendarOrDecor" value="Decor">
+                            🏠 Home Decor
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More About Me Section -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">💡</span>
+                    More About Me
+                </div>
+
+                <div class="form-group">
+                    <label for="allergies">Allergies/Dislikes</label>
+                    <input type="text" id="allergies" placeholder="Anything I should know?">
+                </div>
+
+                <div class="form-group">
+                    <label for="tshirtSize">T-Shirt Size</label>
+                    <input type="text" id="tshirtSize" placeholder="XS, S, M, L, XL, XXL...">
+                </div>
+
+                <div class="form-group">
+                    <label for="rechargeBy">I Recharge By:</label>
+                    <input type="text" id="rechargeBy" placeholder="What helps you relax?">
+                </div>
+
+                <div class="form-group">
+                    <label for="workBestWith">I Work Best When/With:</label>
+                    <input type="text" id="workBestWith" placeholder="Music, quiet, coffee...?">
+                </div>
+
+                <div class="form-group">
+                    <label for="encouragedBy">I Am Most Encouraged By:</label>
+                    <input type="text" id="encouragedBy" placeholder="Words of affirmation, actions...?">
+                </div>
+            </div>
+
+            <!-- Submission Section -->
+            <div class="submission-section">
+                <div class="submission-title">
+                    <span class="section-icon">📬</span>
+                    Share Your Responses
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn-download" onclick="downloadResponses()">⬇️ Download</button>
+                    <button type="button" class="btn-email" onclick="openEmailModal()">📧 Email</button>
+                    <button type="reset" class="btn-reset">💫 Clear</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Email Modal -->
+    <div id="emailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-title">📧 Email Your Responses</div>
+            <input type="email" id="emailInput" class="modal-input" placeholder="Enter your email address">
+            <div class="modal-buttons">
+                <button class="btn-modal btn-modal-confirm" onclick="sendEmail()">Send</button>
+                <button class="btn-modal btn-modal-cancel" onclick="closeEmailModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function collectFormData() {
+            const formData = {};
+            const form = document.getElementById('favoriteThingsForm');
+            
+            // Get all input types
+            const inputs = form.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    if (input.checked) {
+                        if (!formData[input.id]) {
+                            formData[input.id] = [];
+                        }
+                        formData[input.id].push(input.value);
+                    }
+                } else if (input.type === 'radio') {
+                    if (input.checked) {
+                        formData[input.name] = input.value;
+                    }
+                } else if (input.value) {
+                    formData[input.id] = input.value;
+                }
+            });
+            
+            return formData;
+        }
+
+        function formatResponsesAsText(data) {
+            let text = "═══════════════════════════════════════════════════════\n";
+            text += "    JUST A FEW OF MY FAVORITE THINGS\n";
+            text += "═══════════════════════════════════════════════════════\n\n";
+
+            text += "📋 ABOUT ME\n";
+            text += "───────────────────────────────────────────────────────\n";
+            text += `Name: ${data.name || '(not provided)'}\n`;
+            text += `Birthday: ${data.birthday || '(not provided)'}\n\n`;
+
+            text += "⭐ MY FAVORITE THINGS\n";
+            text += "───────────────────────────────────────────────────────\n";
+            text += `Color: ${data.color || '(not provided)'}\n`;
+            text += `Snack: ${data.snack || '(not provided)'}\n`;
+            text += `Candy: ${data.candy || '(not provided)'}\n`;
+            text += `Dessert: ${data.dessert || '(not provided)'}\n`;
+            text += `Fast Food: ${data.fastFood || '(not provided)'}\n`;
+            text += `Restaurant: ${data.restaurant || '(not provided)'}\n`;
+            text += `Drink: ${data.drink || '(not provided)'}\n`;
+            text += `Scent: ${data.scent || '(not provided)'}\n`;
+            text += `Flower: ${data.flower || '(not provided)'}\n`;
+            text += `Sports Team: ${data.sportsTeam || '(not provided)'}\n`;
+            text += `Movie: ${data.movie || '(not provided)'}\n`;
+            text += `Hobby: ${data.hobby || '(not provided)'}\n`;
+            text += `Holiday: ${data.holiday || '(not provided)'}\n`;
+            text += `Store: ${data.store || '(not provided)'}\n\n`;
+
+            text += "💭 ON MY WISHLIST\n";
+            text += "───────────────────────────────────────────────────────\n";
+            text += `${data.wishlist || '(not provided)'}\n\n`;
+
+            text += "😊 THIS OR THAT\n";
+            text += "───────────────────────────────────────────────────────\n";
+            text += `Coffee or Tea: ${data.coffeeOrTea || '(not answered)'}\n`;
+            text += `Sweet or Salty: ${data.sweetOrSalty || '(not answered)'}\n`;
+            text += `Bright or Neutral: ${data.brightOrNeutral || '(not answered)'}\n`;
+            text += `Books or Movies: ${data.booksOrMovies || '(not answered)'}\n`;
+            text += `Donuts or Bagels: ${data.donutsOrBagels || '(not answered)'}\n`;
+            text += `Music or Podcast: ${data.musicOrPodcast || '(not answered)'}\n`;
+            text += `Candles or Lotion: ${data.candlesOrLotion || '(not answered)'}\n`;
+            text += `Socks or Blankets: ${data.socksOrBlankets || '(not answered)'}\n`;
+            text += `Calendar or Decor: ${data.calendarOrDecor || '(not answered)'}\n\n`;
+
+            text += "💡 MORE ABOUT ME\n";
+            text += "───────────────────────────────────────────────────────\n";
+            text += `Allergies/Dislikes: ${data.allergies || '(none)'}\n`;
+            text += `T-Shirt Size: ${data.tshirtSize || '(not provided)'}\n`;
+            text += `I Recharge By: ${data.rechargeBy || '(not provided)'}\n`;
+            text += `I Work Best When/With: ${data.workBestWith || '(not provided)'}\n`;
+            text += `I Am Most Encouraged By: ${data.encouragedBy || '(not provided)'}\n\n`;
+
+            text += "═══════════════════════════════════════════════════════\n";
+            text += `Submitted on: ${new Date().toLocaleString()}\n`;
+            text += "═══════════════════════════════════════════════════════\n";
+
+            return text;
+        }
+
+        function downloadResponses() {
+            const data = collectFormData();
+            if (!data.name) {
+                alert('⚠️ Please enter your name before downloading!');
+                return;
+            }
+
+            const textContent = formatResponsesAsText(data);
+            const fileName = `FavoriteThings_${data.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.txt`;
+            
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(textContent));
+            element.setAttribute('download', fileName);
+            element.style.display = 'none';
+            
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+            
+            showSuccessMessage('✅ Downloaded successfully!');
+        }
+
+        function openEmailModal() {
+            document.getElementById('emailModal').style.display = 'block';
+        }
+
+        function closeEmailModal() {
+            document.getElementById('emailModal').style.display = 'none';
+            document.getElementById('emailInput').value = '';
+        }
+
+        function sendEmail() {
+            const recipientEmail = document.getElementById('emailInput').value;
+            if (!recipientEmail) {
+                alert('⚠️ Please enter an email address!');
+                return;
+            }
+
+            const data = collectFormData();
+            if (!data.name) {
+                alert('⚠️ Please enter your name before emailing!');
+                return;
+            }
+
+            const textContent = formatResponsesAsText(data);
+            const subject = `Favorite Things from ${data.name}`;
+            const ccEmail = 'career.nicoleanderson@gmail.com';
+            
+            // Create mailto link with CC
+            const mailtoLink = `mailto:${recipientEmail}?cc=${ccEmail}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(textContent)}`;
+            
+            window.location.href = mailtoLink;
+            
+            closeEmailModal();
+            showSuccessMessage('📧 Email client opened! Complete sending in your email app.\n(A copy will be sent to career.nicoleanderson@gmail.com)');
+        }
+
+        function showSuccessMessage(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('emailModal');
+            if (event.target == modal) {
+                closeEmailModal();
+            }
+        }
+
+        // Allow Enter key to send email
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && document.getElementById('emailModal').style.display === 'block') {
+                sendEmail();
+            }
+        });
+    </script>
+</body>
+</html>
